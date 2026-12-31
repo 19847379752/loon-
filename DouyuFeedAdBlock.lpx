@@ -1,0 +1,16 @@
+#!name = 斗鱼动态信息流去广告
+#!desc = 仅移除斗鱼动态/关注信息流中 type 为 ad 的广告卡片，普通动态原样保留；解析异常时原样放行，不影响其它功能
+#!author = Muse
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-31
+#!tag = 去广告,斗鱼
+#!type = normal
+
+[Argument]
+enabled = switch,true,type=boolean,tag=启用动态广告过滤,desc=关闭后脚本不执行，信息流恢复原样
+
+[Script]
+response if ${url} ~= /^https:\/\/apiv3\.douyucdn\.cn\/mgapi\/yubanc\/api\/feed\/followedUserFeedList\/v2(\?.*)?$/ && ${response.status} == 200 then script("https://raw.githubusercontent.com/19847379752/loon-/main/douyu_feed_adblock.js", {${enabled}}) with enable=${enabled}, requires_body=true, tag="斗鱼动态广告过滤"
+
+[MitM]
+hostname = apiv3.douyucdn.cn
