@@ -1,0 +1,16 @@
+#!name = 小红书搜索修复
+#!desc = 配合「小红书去广告」使用：接管搜索接口，只删明确标记的广告卡，保留商品/用户等其它卡片和分页字段，修复首次搜索只出约7条就显示无更多内容。必须排在「小红书去广告」插件之前。
+#!author = Muse
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-31
+#!tag = 去广告,小红书,修复
+#!type = normal
+
+[Argument]
+enabled = switch,true,type=boolean,tag=过滤搜索广告卡,desc=关闭后搜索结果原样放行（仍会屏蔽原插件的搜索过滤，分页恢复正常，但搜索广告会回来）
+
+[Script]
+response if ${url} ~= /^https:\/\/(?:edith|so)\.xiaohongshu\.com\/api\/sns\/v10\/search\/notes(\?.*)?$/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/19847379752/loon-/main/xiaohongshu_search_fix.js", {${enabled}}) with requires_body=true, tag="小红书搜索修复"
+
+[MitM]
+hostname = edith.xiaohongshu.com, so.xiaohongshu.com
